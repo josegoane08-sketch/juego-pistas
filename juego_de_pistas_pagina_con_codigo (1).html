@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pista</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+    }
+    .container {
+      width: 100%;
+      max-width: 400px;
+      padding: 24px;
+      text-align: center;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      margin-top: 10px;
+    }
+    button {
+      margin-top: 12px;
+      padding: 12px;
+      width: 100%;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+    }
+    .hidden {
+      display: none;
+    }
+    .error {
+      margin-top: 10px;
+      color: #ff6b6b;
+    }
+    .pista {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="inicio">
+      <p class="pista">
+        Hay tantos idiomas en el mundo pero, ¿Cómo se dirá "te amo" en eslovaco?
+      </p>
+      <input type="password" id="codeInput" placeholder="Ingresá el código" />
+      <button onclick="checkCode()">Enviar</button>
+      <p id="error" class="error hidden">casi jaja</p>
+    </div>
+
+    <div id="siguiente" class="hidden">
+      <p class="pista">y.100 + y = z<br />
+      z = x<br />
+      y / 5 / 23 = ♾</p>
+    </div>
+  </div>
+
+  <script>
+    const CORRECT_CODE = "osezno";
+
+    function checkCode() {
+      const value = document.getElementById("codeInput").value.trim();
+      const error = document.getElementById("error");
+      const inicio = document.getElementById("inicio");
+      const siguiente = document.getElementById("siguiente");
+
+      if (value === CORRECT_CODE) {
+        inicio.classList.add("hidden");
+        siguiente.classList.remove("hidden");
+        error.classList.add("hidden");
+      } else {
+        error.classList.remove("hidden");
+      }
+    }
+  </script>
+</body>
+</html>
